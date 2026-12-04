@@ -1,7 +1,7 @@
 import { CalendarClock, ClipboardList, Lock, Plus, User, Wrench } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { TaskPriorityBadge, taskStatusLabel } from "@/components/StatusBadge";
+import { TASK_STATUS_ORDER, TaskPriorityBadge, taskStatusLabel } from "@/components/StatusBadge";
 import TaskViewToggle from "@/components/TaskViewToggle";
 import { buttonClasses } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -15,8 +15,6 @@ import { formatDate, isOverdue } from "@/lib/utils";
 type TaskStatus = Enums<"task_status">;
 type TaskPriority = Enums<"task_priority">;
 type TaskScope = Enums<"task_scope">;
-
-const COLUMN_ORDER: TaskStatus[] = ["new", "todo", "in_progress", "done", "deferred"];
 
 const COLUMN_DOT: Record<TaskStatus, string> = {
   new: "bg-zinc-400",
@@ -125,12 +123,16 @@ export default async function TasksPage({
              Columns sized in viewport units and kept inside the page gutters so they
              frame cleanly (no full-bleed negative margin). */
         <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2">
-          {COLUMN_ORDER.map((status) => {
+          {TASK_STATUS_ORDER.map((status) => {
             const colTasks = byStatus(status);
             return (
               <section
                 key={status}
-                className="flex w-[78vw] max-w-[20rem] shrink-0 snap-start flex-col gap-2 sm:w-72"
+                // Someday is the backlog lane: first on desktop, but last on
+                // phones, where the board opens on whichever lane comes first.
+                className={`flex w-[78vw] max-w-[20rem] shrink-0 snap-start flex-col gap-2 sm:w-72 ${
+                  status === "deferred" ? "order-last sm:order-first" : ""
+                }`}
               >
                 <div className="flex items-center gap-2 px-1">
                   <span className={`h-2 w-2 rounded-full ${COLUMN_DOT[status]}`} />

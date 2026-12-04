@@ -27,7 +27,7 @@ private struct TaskStatusGroup: Identifiable {
 /// at what's assigned to you and the ability to tick it off where you're
 /// standing. Hence the leading Mark Done swipe: the sawdust-hands
 /// affordance. Rows are grouped by status in `TaskStatus.boardOrder` rather
-/// than shown as a flat list, so Done and Deferred sink to the bottom and
+/// than shown as a flat list, so Done and Someday sink to the bottom and
 /// read as secondary without needing a separate filter control.
 ///
 /// A scope change (or the staff id arriving) clears the rows first — see
@@ -237,7 +237,7 @@ struct TaskListView: View {
                                 Button {
                                     Task { await setStatus(.deferred, for: task) }
                                 } label: {
-                                    Label("Defer", systemImage: "pause")
+                                    Label("Someday", systemImage: "pause")
                                 }
                                 .tint(.gray)
                             }

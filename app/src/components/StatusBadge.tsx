@@ -55,8 +55,14 @@ const TASK_STATUS_LABELS: Record<TaskStatus, string> = {
   todo: "To Do",
   in_progress: "In Progress",
   done: "Done",
-  deferred: "Deferred",
+  // The enum value stays `deferred`; on tasks it reads as the parking lot for
+  // ideas and things waiting on something. Orders keep "Deferred" below.
+  deferred: "Someday",
 };
+
+// Status order for every task picker, filter, and the board's desktop layout.
+// Someday leads as the backlog lane; orders use ORDER_COLUMN_ORDER instead.
+export const TASK_STATUS_ORDER: TaskStatus[] = ["deferred", "new", "todo", "in_progress", "done"];
 
 // Purchase/order tasks (a task linked to a consumable) read with an order
 // vocabulary instead of the generic one. 'todo' is unused for orders but mapped

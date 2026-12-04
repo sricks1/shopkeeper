@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ORDER_COLUMN_ORDER, taskStatusLabel } from "@/components/StatusBadge";
+import { ORDER_COLUMN_ORDER, TASK_STATUS_ORDER, taskStatusLabel } from "@/components/StatusBadge";
 import type { TaskStatus } from "@/lib/organizer/types";
-
-const ORDER: TaskStatus[] = ["new", "todo", "in_progress", "done", "deferred"];
 
 export const STATUS_DOT: Record<TaskStatus, string> = {
   new: "bg-zinc-400",
@@ -26,7 +24,7 @@ export default function StatusMenu({
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const options = purchase ? ORDER_COLUMN_ORDER : ORDER;
+  const options = purchase ? ORDER_COLUMN_ORDER : TASK_STATUS_ORDER;
 
   useEffect(() => {
     if (!open) return;

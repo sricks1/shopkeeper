@@ -8,6 +8,7 @@ import StaffPicker, { type StaffOption } from "@/components/StaffPicker";
 import {
   ORDER_COLUMN_ORDER,
   TASK_PRIORITY_LABELS,
+  TASK_STATUS_ORDER,
   taskStatusLabel,
 } from "@/components/StatusBadge";
 import { Field } from "@/components/ui/Field";
@@ -19,7 +20,6 @@ type TaskStatus = Enums<"task_status">;
 type TaskPriority = Enums<"task_priority">;
 type SaveState = "idle" | "saving" | "saved" | "error";
 
-const STATUS_ORDER: TaskStatus[] = ["new", "todo", "in_progress", "done", "deferred"];
 const PRIORITY_ORDER: TaskPriority[] = ["low", "normal", "high"];
 
 // Colored-background priority buttons (matches the organizer filter + new-task form).
@@ -172,7 +172,7 @@ export default function TaskEditForm({ task, staff, isPurchase = false }: TaskEd
       <div className="rounded-card bg-white p-4 shadow-sm ring-1 ring-zinc-200">
         <p className="mb-2 text-sm font-medium text-zinc-700">Status</p>
         <div className="flex flex-wrap gap-2">
-          {(isPurchase ? ORDER_COLUMN_ORDER : STATUS_ORDER).map((s) => (
+          {(isPurchase ? ORDER_COLUMN_ORDER : TASK_STATUS_ORDER).map((s) => (
             <button
               key={s}
               type="button"

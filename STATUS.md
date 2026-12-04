@@ -22,11 +22,11 @@ Tool maintenance and consumables inventory system for The Joinery, LLC.
 Phases below are inferred from the git history, migrations, and source tree —
 not a strict restatement of the PRD's phased rollout.
 
-**Last updated:** 2026-11-07
+**Last updated:** 2026-12-03
 
 ## In flight
 
-Nothing on a branch. `main` is the only branch.
+- `feat/someday-column`: the `deferred` task status now reads **Someday** (the parking lot for ideas and things waiting on something) on web and iOS. On desktop its kanban lane comes first; on phones it comes last. Orders still say "Deferred". No schema change. Committed locally, not pushed; still needs a look at the board while signed in, and a PR.
 
 ## Needs Steven
 
@@ -77,6 +77,7 @@ Nothing on a branch. `main` is the only branch.
 - [x] Parameterized new-task form (scope, priority, tag fields)
 - [x] Filter panel: status/priority/tag filters behind a disclosure with active-count chips
 - [x] Default-hide of done and deferred tasks in the organizer pool
+- [ ] "Someday" lane (relabelled `deferred`) for ideas and waiting tasks; moving stale New/To Do tasks there stays manual by choice (2026-12-03, `feat/someday-column`)
 - [ ] Fold ranking (priority / hot / overdue) into sort order instead of filters
 - [ ] "To Buy" quick filter in the organizer pool (board already has the view)
 
