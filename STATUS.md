@@ -26,7 +26,7 @@ not a strict restatement of the PRD's phased rollout.
 
 ## In flight
 
-- `feat/someday-column`: the `deferred` task status now reads **Someday** (the parking lot for ideas and things waiting on something) on web and iOS. On desktop its kanban lane comes first; on phones it comes last. Orders still say "Deferred". No schema change. Pushed to GitHub (2026-12-06), no PR yet; still needs a look at the board while signed in, and a PR.
+- `feat/someday-column`: the `deferred` task status now reads **Someday** (the parking lot for ideas and things waiting on something) on web and iOS. On desktop its kanban lane comes first; on phones it comes last. Orders still say "Deferred". No schema change. PR #20 open (2026-12-06), not merged; still needs a look at the board while signed in before merging.
 
 ## Needs Steven
 
