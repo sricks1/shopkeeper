@@ -26,7 +26,7 @@ not a strict restatement of the PRD's phased rollout.
 
 ## In flight
 
-- `feat/someday-column`: the `deferred` task status now reads **Someday** (the parking lot for ideas and things waiting on something) on web and iOS. On desktop its kanban lane comes first; on phones it comes last. Orders still say "Deferred". No schema change. PR #20 open (2026-12-06), not merged; Steven checked the board on the Vercel preview while signed in and it looks right. Ready to merge when he says so.
+Nothing in flight.
 
 ## Needs Steven
 
@@ -35,6 +35,8 @@ not a strict restatement of the PRD's phased rollout.
 
 ## Recently done
 
+- 2026-12-06: `deferred` tasks read "Someday" on web and iOS; the lane leads the kanban on desktop and trails on phones. Orders still say "Deferred". The iOS label ships with the next app build (#20)
+- 2026-12-06: Vercel preview builds can now reach Supabase (URL and anon key scoped to Preview as well as Production). Previews read and write the production database
 - 2026-11-07: Reject malformed tool slugs on web and iOS, backed by the `tools_slug_format` CHECK constraint (applied to production) (#12)
 - 2026-11-07: iOS "Share to ShopKeeper" extension for Safari and the Amazon app (#18)
 - 2026-11-07: iOS Modern Craftsman visual refresh: Rubik, large titles, toolbar search sheet (#16)
@@ -77,7 +79,7 @@ not a strict restatement of the PRD's phased rollout.
 - [x] Parameterized new-task form (scope, priority, tag fields)
 - [x] Filter panel: status/priority/tag filters behind a disclosure with active-count chips
 - [x] Default-hide of done and deferred tasks in the organizer pool
-- [ ] "Someday" lane (relabelled `deferred`) for ideas and waiting tasks; moving stale New/To Do tasks there stays manual by choice (2026-12-03, `feat/someday-column`)
+- [x] "Someday" lane (relabelled `deferred`) for ideas and waiting tasks; moving stale New/To Do tasks there stays manual by choice (2026-12-06, #20)
 - [ ] Fold ranking (priority / hot / overdue) into sort order instead of filters
 - [ ] "To Buy" quick filter in the organizer pool (board already has the view)
 
