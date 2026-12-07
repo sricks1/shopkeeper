@@ -22,11 +22,11 @@ Tool maintenance and consumables inventory system for The Joinery, LLC.
 Phases below are inferred from the git history, migrations, and source tree —
 not a strict restatement of the PRD's phased rollout.
 
-**Last updated:** 2026-11-07
+**Last updated:** 2026-12-06
 
 ## In flight
 
-Nothing on a branch. `main` is the only branch.
+Nothing in flight.
 
 ## Needs Steven
 
@@ -35,6 +35,8 @@ Nothing on a branch. `main` is the only branch.
 
 ## Recently done
 
+- 2026-12-06: `deferred` tasks read "Someday" on web and iOS; the lane leads the kanban on desktop and trails on phones. Orders still say "Deferred". The iOS label ships with the next app build (#20)
+- 2026-12-06: Vercel preview builds can now reach Supabase (URL and anon key scoped to Preview as well as Production). Previews read and write the production database
 - 2026-11-07: Reject malformed tool slugs on web and iOS, backed by the `tools_slug_format` CHECK constraint (applied to production) (#12)
 - 2026-11-07: iOS "Share to ShopKeeper" extension for Safari and the Amazon app (#18)
 - 2026-11-07: iOS Modern Craftsman visual refresh: Rubik, large titles, toolbar search sheet (#16)
@@ -77,6 +79,7 @@ Nothing on a branch. `main` is the only branch.
 - [x] Parameterized new-task form (scope, priority, tag fields)
 - [x] Filter panel: status/priority/tag filters behind a disclosure with active-count chips
 - [x] Default-hide of done and deferred tasks in the organizer pool
+- [x] "Someday" lane (relabelled `deferred`) for ideas and waiting tasks; moving stale New/To Do tasks there stays manual by choice (2026-12-06, #20)
 - [ ] Fold ranking (priority / hot / overdue) into sort order instead of filters
 - [ ] "To Buy" quick filter in the organizer pool (board already has the view)
 

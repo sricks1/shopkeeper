@@ -132,7 +132,9 @@ enum TaskStatus: String, Codable, CaseIterable, Sendable {
         case .todo: return "To Do"
         case .inProgress: return "In Progress"
         case .done: return "Done"
-        case .deferred: return "Deferred"
+        // Raw value stays `deferred`; on tasks it's the parking lot for ideas
+        // and things waiting on something. Orders keep "Deferred" below.
+        case .deferred: return "Someday"
         }
     }
 

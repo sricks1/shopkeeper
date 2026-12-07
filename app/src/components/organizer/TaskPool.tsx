@@ -2,7 +2,11 @@
 
 import { Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { TASK_PRIORITY_LABELS, TASK_STATUS_LABELS } from "@/components/StatusBadge";
+import {
+  TASK_PRIORITY_LABELS,
+  TASK_STATUS_LABELS,
+  TASK_STATUS_ORDER,
+} from "@/components/StatusBadge";
 import { TagChip } from "@/components/TagChip";
 import type {
   OrganizerState,
@@ -15,7 +19,6 @@ import FilterPanel from "./FilterPanel";
 import TaskCard from "./TaskCard";
 import type { OrganizerController } from "./useOrganizer";
 
-const STATUS_ORDER: TaskStatus[] = ["new", "todo", "in_progress", "done", "deferred"];
 const PRIORITY_ORDER: TaskPriority[] = ["low", "normal", "high"];
 // Default view hides terminal statuses; "Reset" returns here.
 const DEFAULT_STATUSES: TaskStatus[] = ["new", "todo", "in_progress"];
@@ -133,7 +136,7 @@ export default function TaskPool({
     () => state.tags.filter((t) => tagIds.has(t.id)),
     [state.tags, tagIds],
   );
-  const statusLabel = STATUS_ORDER.filter((s) => statuses.has(s))
+  const statusLabel = TASK_STATUS_ORDER.filter((s) => statuses.has(s))
     .map((s) => TASK_STATUS_LABELS[s])
     .join(", ");
   const priorityLabel = PRIORITY_ORDER.filter((p) => priorities.has(p))
